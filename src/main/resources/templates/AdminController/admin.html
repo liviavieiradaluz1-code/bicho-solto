@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel do Administrador - Bicho Solto</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-green-50 text-gray-800">
+
+<header class="bg-green-700 text-white p-4 flex justify-between items-center">
+  <h1 class="text-2xl font-bold">Bicho Solto</h1>
+
+  <div class="flex items-center gap-6">
+    <!-- 🔔 SININHO -->
+    <div class="relative">
+      <button id="btnSino" class="relative hover:opacity-80">
+        <i data-lucide="bell" class="w-7 h-7"></i>
+        <span id="badgeNotificacao" class="absolute -top-1 -right-1 bg-red-600 text-white text-xs px-1.5 py-0.5 rounded-full hidden"></span>
+      </button>
+
+      <div id="caixaNotificacoes" class="hidden absolute right-0 mt-2 w-64 bg-white text-black rounded shadow-lg p-3 z-50">
+        <h3 class="font-semibold text-green-700 mb-2">Notificações</h3>
+        <ul id="listaNotificacoes" class="space-y-1 text-sm"></ul>
+      </div>
+    </div>
+
+    <nav>
+      <a href="Inicio.html" class="mr-4 hover:underline">Início</a>
+      <a href="Denunciar.html" class="mr-4 hover:underline">Denunciar</a>
+      <a href="Login.html" class="hover:underline">Sair</a>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto bg-white mt-8 p-6 rounded-lg shadow flex flex-col md:flex-row gap-6">
+
+  <!-- PERFIL ADMIN -->
+  <section class="md:w-1/3 bg-green-50 p-6 rounded-2xl shadow-inner border border-green-100">
+    <h2 class="text-2xl font-bold text-green-700 mb-2">Administrador</h2>
+
+    <p class="text-lg font-semibold text-green-700 mt-2">Admin do Sistema</p>
+    <p class="text-sm text-gray-600 mt-1 leading-relaxed">Acesso total às denúncias e ao painel.</p>
+
+    <div class="bg-green-200/70 p-3 rounded-lg mt-5 text-sm border border-green-300 shadow-sm">
+      <span class="font-medium text-gray-700">Email:</span>
+      <span class="font-bold text-green-800">admin@bichosolto.com</span>
+    </div>
+  </section>
+
+  <!-- LISTA DE DENÚNCIAS + RASTREABILIDADE -->
+  <section class="md:w-2/3 flex flex-col gap-6">
+
+    <!-- TABELA DE DENÚNCIAS -->
+    <div>
+      <h2 class="text-xl font-semibold text-green-700 mb-4">Todas as Denúncias</h2>
+
+      <table class="w-full border rounded overflow-hidden">
+        <thead>
+        <tr class="bg-green-100">
+          <th class="p-2 border">Usuário</th>
+          <th class="p-2 border">Tipo</th>
+          <th class="p-2 border">Descrição</th>
+          <th class="p-2 border">Status</th>
+          <th class="p-2 border">Ações</th>
+        </tr>
+        </thead>
+        <tbody id="tabelaAdmin"></tbody>
+      </table>
+    </div>
+
+    <!-- RASTREABILIDADE -->
+    <div class="bg-green-50 p-6 rounded-2xl shadow-inner border border-green-200">
+      <h2 class="text-xl font-semibold text-green-700 mb-4">Rastreabilidade</h2>
+
+      <table class="w-full border rounded">
+        <thead>
+        <tr class="bg-green-100">
+          <th class="p-2 border">Usuário</th>
+          <th class="p-2 border">Data</th>
+          <th class="p-2 border">Hora</th>
+          <th class="p-2 border">IP</th>
+        </tr>
+        </thead>
+        <tbody id="tabelaRastreio"></tbody>
+      </table>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="bg-green-700 text-white text-center p-3 mt-8">
+  © 2025 Bicho Solto
+</footer>
+
+<script>
+  lucide.createIcons();
+
+  /* =============================
+     🔔 NOTIFICAÇÕES
+  ============================= */
+  let notificacoes = [];
+
+  const btnSino = document.getElementById("btnSino");
+  const caixa = document.getElementById("caixaNotificacoes");
+  const lista = document.getElementById("listaNotificacoes");
+  const badge = document.getElementById("badgeNotificacao");
+
+  function adicionarNotificacao(txt) {
+    notificacoes.push(txt);
+    atualizarNotificacoes();
+  }
+
+  function atualizarNotificacoes() {
+    lista.innerHTML = "";
+
+    notificacoes.forEach((n) => {
+      const li = document.createElement("li");
+      li.textContent = "• " + n;
+      lista.appendChild(li);
+    });
+
+    badge.textContent = notificacoes.length;
+    badge.classList.toggle("hidden", notificacoes.length === 0);
+  }
+
+  btnSino.addEventListener("click", () => {
+    caixa.classList.toggle("hidden");
+  });
+
+  // Primeira notificação
+  adicionarNotificacao("Painel do administrador carregado.");
+
+
+  /* =============================
+     📌 TABELA DE DENÚNCIAS
+  ============================= */
+  let denuncias = [
+    { usuario: "João", tipo: "Maus-tratos", descricao: "Cachorro preso no quintal.", status: "Em análise" },
+    { usuario: "Maria", tipo: "Abandono", descricao: "Gato abandonado na rua.", status: "Pendente" },
+    { usuario: "Rafaela", tipo: "Agressão", descricao: "Vizinhos maltratando animal.", status: "Urgente" }
+  ];
+
+  const tabela = document.getElementById("tabelaAdmin");
+
+  function renderTabela() {
+    tabela.innerHTML = "";
+
+    denuncias.forEach((d, i) => {
+      const tr = document.createElement("tr");
+
+      [d.usuario, d.tipo, d.descricao, d.status].forEach(text => {
+        const td = document.createElement("td");
+        td.textContent = text;
+        td.className = "p-2 border";
+        tr.appendChild(td);
+      });
+
+      const tdAcoes = document.createElement("td");
+      tdAcoes.className = "p-2 border text-center";
+
+      const btnAtualizar = document.createElement("button");
+      btnAtualizar.textContent = "Atualizar";
+      btnAtualizar.className = "text-blue-600 hover:underline mr-2";
+
+      btnAtualizar.onclick = () => {
+        const novo = prompt("Novo status:", d.status);
+        if (novo) {
+          denuncias[i].status = novo;
+          adicionarNotificacao(Status da denúncia de ${d.usuario} foi atualizado.);
+          renderTabela();
+        }
+      };
+
+      const btnExcluir = document.createElement("button");
+      btnExcluir.textContent = "Excluir";
+      btnExcluir.className = "text-red-600 hover:underline";
+
+      btnExcluir.onclick = () => {
+        if (confirm("Excluir denúncia?")) {
+          denuncias.splice(i, 1);
+          adicionarNotificacao("Uma denúncia foi excluída.");
+          renderTabela();
+        }
+      };
+
+      tdAcoes.appendChild(btnAtualizar);
+      tdAcoes.appendChild(btnExcluir);
+
+      tr.appendChild(tdAcoes);
+      tabela.appendChild(tr);
+    });
+  }
+
+  renderTabela();
+
+
+  /* =============================
+     📌 RASTREABILIDADE
+  ============================= */
+  let rastreio = [];
+
+  function registrarRastreabilidade(usuario) {
+    const agora = new Date();
+    const data = agora.toLocaleDateString("pt-BR");
+    const hora = agora.toLocaleTimeString("pt-BR");
+
+    fetch("https://api.ipify.org?format=json")
+            .then(r => r.json())
+            .then(ipData => {
+              rastreio.push({
+                usuario,
+                data,
+                hora,
+                ip: ipData.ip
+              });
+              renderRastreio();
+            });
+  }
+
+  function renderRastreio() {
+    const tabelaR = document.getElementById("tabelaRastreio");
+    tabelaR.innerHTML = "";
+
+    rastreio.forEach(r => {
+      const tr = document.createElement("tr");
+
+      [r.usuario, r.data, r.hora, r.ip].forEach(text => {
+        const td = document.createElement("td");
+        td.textContent = text;
+        td.className = "p-2 border";
+        tr.appendChild(td);
+      });
+
+      tabelaR.appendChild(tr);
+    });
+  }
+
+  // Registrar quando admin abre o painel
+  registrarRastreabilidade("Usuario");
+
+</script>
+
+</body>
+</html>

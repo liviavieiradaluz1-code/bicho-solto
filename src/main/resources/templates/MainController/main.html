@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<!-- Define o tipo do documento como HTML5 -->
+
+<html lang="pt-BR">
+<!-- Define o idioma principal da página como português do Brasil -->
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Define a codificação de caracteres para UTF-8, permitindo acentuação -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Ajusta a visualização da página para diferentes tamanhos de tela (responsividade) -->
+
+    <title>Bicho Solto - Plataforma de Denúncias Ambientais</title>
+    <!-- Define o título que aparece na aba do navegador -->
+
+    <!-- Importa o Tailwind CSS via CDN, um framework utilitário para estilização -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Importa o CSS do Leaflet (biblioteca para mapas interativos) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Importa um arquivo CSS local com possíveis estilos adicionais -->
+    <link rel="stylesheet" href="Css.css">
+
+    <!-- Importa o script principal do Leaflet (funcionalidades do mapa) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Importa o Chart.js, uma biblioteca de gráficos em JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-gray-50">
+<!-- Corpo da página com fundo cinza claro definido pelo Tailwind -->
+
+<!-- ====== CABEÇALHO ====== -->
+<header class="bg-green-700 text-white shadow-lg">
+    <!-- Header com fundo verde escuro, texto branco e sombra -->
+    <div class="container mx-auto px-4 py-6 flex justify-between items-center">
+        <!-- Container centralizado, com espaçamento interno e layout flexível -->
+
+        <div class="flex items-center space-x-2">
+            <!-- Agrupamento de ícone + título lado a lado -->
+            <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+                <!-- Ícone circular com fundo verde claro -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
+                     viewBox="0 0 24 24" stroke="currentColor">
+                    <!-- Ícone SVG (sinal de “+”) -->
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                </svg>
+            </div>
+            <h1 class="text-2xl font-bold">Bicho Solto</h1>
+            <!-- Nome da plataforma -->
+        </div>
+
+        <!-- ====== MENU DE NAVEGAÇÃO ====== -->
+        <nav>
+            <ul class="flex space-x-6">
+                <!-- Lista horizontal com espaçamento entre os itens -->
+                <li><a href="/main" class="hover:underline">Início</a></li>
+                <li><a href="/denunciar" class="hover:underline">Denunciar</a></li>
+                <li><a href="/login" class="hover:underline">Login/Cadastro</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- ====== SEÇÃO DE DESTAQUE (HERO) ====== -->
+<section class="relative bg-green-600 text-white py-16">
+    <!-- Fundo verde médio, texto branco e espaçamento vertical -->
+    <div class="container mx-auto px-4 text-center">
+        <h2 class="text-4xl font-bold mb-4">Proteja o Meio Ambiente</h2>
+        <!-- Título principal -->
+        <p class="text-xl mb-8 max-w-2xl mx-auto">
+            <!-- Texto centralizado com largura máxima -->
+            Faça sua parte reportando crimes ambientais em sua região.
+            Juntos podemos promover um futuro mais sustentável.
+        </p>
+        <!-- Botão de ação principal -->
+        <a href="/denunciar"
+           class="bg-white text-green-700 px-6 py-3 rounded-lg font-medium hover:bg-green-50 transition-colors">
+            FAZER DENÚNCIA
+        </a>
+    </div>
+</section>
+
+<!-- ====== SEÇÃO "COMO FUNCIONA" ====== -->
+<section class="py-16 bg-white">
+    <!-- Fundo branco, espaçamento vertical -->
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Como Funciona</h2>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Layout em grade com 3 colunas no modo médio pra cima -->
+
+            <!-- Bloco 1 -->
+            <div class="text-center p-6 rounded-lg bg-gray-50">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <!-- Ícone ilustrativo -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-green-600"
+                         fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414
+                                 a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Registre a Denúncia</h3>
+                <p class="text-gray-600">
+                    Preencha o formulário com detalhes do problema ambiental, incluindo fotos e localização.
+                    Pode optar por permanecer anônimo.
+                </p>
+            </div>
+
+            <!-- Bloco 2 -->
+            <div class="text-center p-6 rounded-lg bg-gray-50">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-green-600"
+                         fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M9 12l2 2 4-4m5.618-4.016
+                                 A11.955 11.955 0 0112 2.944
+                                 a11.955 11.955 0 01-8.618 3.04
+                                 A12.02 12.02 0 003 9
+                                 c0 5.591 3.824 10.29 9 11.622
+                                 5.176-1.332 9-6.03 9-11.622
+                                 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Análise pela Equipe</h3>
+                <p class="text-gray-600">
+                    Nossa equipe técnica verifica a denúncia e encaminha para os órgãos competentes.
+                </p>
+            </div>
+
+            <!-- Bloco 3 -->
+            <div class="text-center p-6 rounded-lg bg-gray-50">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-green-600"
+                         fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Acompanhe o Processo</h3>
+                <p class="text-gray-600">
+                    Receba atualizações sobre o andamento da denúncia e visualize todas as informações
+                    no seu painel, incluindo foto e dados pessoais (se não estiver anônimo).
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====== RODAPÉ ====== -->
+<footer class="bg-gray-800 text-white py-12">
+    <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-4 gap-8">
+            <!-- Divide o rodapé em 4 colunas -->
+
+            <!-- Coluna 1 -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Bicho Solto</h3>
+                <p class="text-gray-400">
+                    Plataforma colaborativa para proteção do meio ambiente
+                    através de denúncias ambientais.
+                </p>
+            </div>
+
+            <!-- Coluna 2 -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Links Rápidos</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-gray-400 hover:text-white">Como Denunciar</a></li>
+                    <li>
+                        <a href="https://www.gov.br/mdh/pt-br/acesso-a-informacao/politica-de-privacidade"
+                           class="text-gray-400 hover:text-white">
+                            Política de Privacidade
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Coluna 3 -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Contato</h3>
+                <ul class="space-y-2">
+                    <li class="text-gray-400">email@bichosolto.org</li>
+                    <li class="text-gray-400">(61) 1234-5678</li>
+                    <li class="text-gray-400">Luziânia - GO</li>
+                </ul>
+            </div>
+
+            <!-- Coluna 4 -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Leis</h3>
+                <ul class="space-y-2">
+                    <li>
+                        <a href="https://www.ibflorestas.org.br/conteudo/leis-ambientais"
+                           class="text-gray-400 hover:text-white">
+                            Leis ambientais
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Direitos autorais -->
+        <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+            <p>© 2025 Bicho Solto. Todos os direitos reservados.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ====== ARQUIVO DE SCRIPT EXTERNO ====== -->
+<script src="Java.js"></script>
+<!-- Arquivo JavaScript local que pode conter funcionalidades dinâmicas (mapa, gráficos, etc.) -->
+
+</body>
+</html>

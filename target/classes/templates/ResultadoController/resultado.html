@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Redirecionando...</title>
+</head>
+<body>
+
+<script>
+    const autenticado = {{autenticado}};
+    const email = "{{email}}";
+
+    if (autenticado) {
+        window.location.href = "/admin?email=" + email;
+    } else {
+        window.location.href = "/usuario?email=" + email;
+    }
+</script>
+
+</body>
+</html>

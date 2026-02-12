@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<!-- Define o tipo de documento como HTML5 -->
+<html lang="pt-BR">
+<!-- Define o idioma principal da página como português do Brasil -->
+<head>
+    <meta charset="UTF-8">
+    <!-- Define o conjunto de caracteres para UTF-8 (suporta acentos e caracteres especiais) -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Garante que o layout se ajuste corretamente em dispositivos móveis -->
+
+    <title>Denunciar - Bicho Solto</title>
+    <!-- Título que aparece na aba do navegador -->
+
+    <link rel="stylesheet" href="=/resources/templates/mapa.css" />
+    <!-- Importa um arquivo CSS externo (provavelmente com estilos personalizados) -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Importa o framework CSS Tailwind para estilização rápida via classes -->
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <!-- Importa o CSS da biblioteca Leaflet (usada para mapas interativos) -->
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Importa o script JavaScript da Leaflet -->
+</head>
+
+<body class="bg-gray-50">
+<!-- Corpo da página com fundo cinza claro -->
+
+<!-- ======================== CABEÇALHO ======================== -->
+<header class="bg-green-700 text-white shadow-lg">
+    <div class="container mx-auto px-4 py-6 flex justify-between items-center">
+        <!-- Cabeçalho com título e menu -->
+        <h1 class="text-2xl font-bold">Bicho Solto</h1>
+        <!-- Nome do site -->
+        <nav>
+            <!-- Menu de navegação -->
+            <ul class="flex space-x-6">
+                <li><a href="/main" class="hover:underline">Início</a></li>
+                <li><a href="/denunciar" class="hover:underline">Denunciar</a></li>
+                <li><a href="/usuario" class="hover:underline">Painel</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- ======================== CONTEÚDO PRINCIPAL ======================== -->
+<main class="container mx-auto px-4 py-16">
+    <!-- Container central com espaçamento -->
+    <h2 class="text-3xl font-bold mb-8 text-gray-800 text-center">Registrar Denúncia</h2>
+
+    <!-- FORMULÁRIO DE DENÚNCIA -->
+    <form id="denunciaForm" class="bg-white p-8 rounded-lg shadow-md max-w-3xl mx-auto space-y-6">
+        <!-- Cada "div" representa um campo do formulário -->
+
+        <div>
+            <label for="nome" class="block mb-2 text-gray-700">Nome completo</label>
+            <input type="text" id="nome" name="nome" class="w-full p-3 border rounded-md" required>
+        </div>
+
+        <div>
+            <label for="email" class="block mb-2 text-gray-700">E-mail</label>
+            <input type="email" id="email" name="email" class="w-full p-3 border rounded-md" required>
+        </div>
+
+        <div class="flex items-center space-x-3">
+            <!-- Checkbox para denúncia anônima -->
+            <input type="checkbox" id="anonimo" class="h-4 w-4">
+            <label for="anonimo" class="text-gray-700">Permanecer anônimo</label>
+        </div>
+
+        <div>
+            <!-- Seleção de tipo de crime ambiental -->
+            <label for="tipo" class="block mb-2 text-gray-700">Tipo de crime ambiental</label>
+            <select id="tipo" name="tipo" class="w-full p-3 border rounded-md" required>
+                <option value="">Selecione...</option>
+                <option value="Desmatamento">Desmatamento</option>
+                <option value="Poluição">Poluição</option>
+                <option value="Caça Ilegal">Caça Ilegal</option>
+                <option value="Outro">Outro</option>
+            </select>
+        </div>
+
+        <div>
+            <!-- Campo de texto para descrever o ocorrido -->
+            <label for="descricao" class="block mb-2 text-gray-700">Descrição detalhada</label>
+            <textarea id="descricao" name="descricao" rows="5" class="w-full p-3 border rounded-md" required></textarea>
+        </div>
+
+        <!-- ======================== MAPA ======================== -->
+        <div>
+            <label class="block mb-2 text-gray-700">Localização do ocorrido (clique no mapa)</label>
+            <div id="map" class="h-64 w-full rounded-md border"></div>
+            <!-- Div onde o mapa será exibido -->
+            <input type="hidden" id="lat" name="lat">
+            <input type="hidden" id="lng" name="lng">
+            <!-- Campos ocultos para armazenar latitude e longitude -->
+        </div>
+
+        <!-- ======================== FOTO ======================== -->
+        <div>
+            <label for="foto" class="block mb-2 text-gray-700">Anexar foto</label>
+            <input type="file" id="foto" name="foto" accept="image/*" class="w-full">
+            <!-- Input para upload de imagem -->
+            <div id="preview" class="mt-2"></div>
+            <!-- Onde a pré-visualização será exibida -->
+        </div>
+
+        <!-- Botão para enviar -->
+        <button type="submit" class="w-full bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-800 transition-colors font-semibold">
+            Enviar Denúncia
+        </button>
+    </form>
+</main>
+
+<!-- ======================== RODAPÉ ======================== -->
+<footer class="bg-gray-800 text-white py-12">
+    <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-4 gap-8">
+            <!-- Quatro colunas com informações -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Bicho Solto</h3>
+                <p class="text-gray-400">Plataforma colaborativa para proteção do meio ambiente através de denúncias ambientais.</p>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Links Rápidos</h3>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-gray-400 hover:text-white">Como Denunciar</a></li>
+                    <li><a href="https://www.gov.br/mdh/pt-br/acesso-a-informacao/politica-de-privacidade" class="text-gray-400 hover:text-white">Política de Privacidade</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Contato</h3>
+                <ul class="space-y-2">
+                    <li class="text-gray-400">email@bichosolto.org</li>
+                    <li class="text-gray-400">(61) 1234-5678</li>
+                    <li class="text-gray-400">Luziânia - GO</li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Leis</h3>
+                <ul class="space-y-2">
+                    <li><a href="https://www.ibflorestas.org.br/conteudo/leis-ambientais" class="text-gray-400 hover:text-white">Leis ambientais</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+            <!-- Rodapé inferior -->
+            <p>© 2025 Bicho Solto. Todos os direitos reservados.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ======================== SCRIPT JS ======================== -->
+<script>
+    // Lê do localStorage um perfil salvo (usuário logado)
+    // Caso não exista, usa um perfil padrão
+    let usuarioLogado = JSON.parse(localStorage.getItem("perfil")) || { nome: "João Silva", email: "joao@email.com" };
+
+    // Seleciona os elementos dos campos de nome e e-mail
+    const nomeInput = document.getElementById('nome');
+    const emailInput = document.getElementById('email');
+    const anonimo = document.getElementById('anonimo');
+
+    // Preenche automaticamente com os dados do usuário logado
+    nomeInput.value = usuarioLogado.nome;
+    emailInput.value = usuarioLogado.email;
+
+    // Evento: quando marcar "anônimo", limpa e desativa os campos de nome e e-mail
+    anonimo.addEventListener('change', () => {
+        if (anonimo.checked) {
+            nomeInput.disabled = true;
+            emailInput.disabled = true;
+            nomeInput.value = "";
+            emailInput.value = "";
+        } else {
+            nomeInput.disabled = false;
+            emailInput.disabled = false;
+            nomeInput.value = usuarioLogado.nome;
+            emailInput.value = usuarioLogado.email;
+        }
+    });
+
+    // ======================== MAPA (LEAFLET) ========================
+    // Cria o mapa centralizado no Brasil (coordenadas aproximadas)
+    let map = L.map('map').setView([-15.8, -47.9], 5);
+
+    // Adiciona os blocos de mapa do OpenStreetMap
+    L.tileLayer('https://s.tile.openstreetmap.org/z/x/y.png', {
+        attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    let marker;
+    // Ao clicar no mapa, adiciona (ou move) um marcador
+    map.on('click', function (e) {
+        if (marker) map.removeLayer(marker); // Remove marcador anterior, se existir
+        marker = L.marker(e.latlng).addTo(map); // Adiciona novo marcador
+        document.getElementById('lat').value = e.latlng.lat; // Guarda latitude
+        document.getElementById('lng').value = e.latlng.lng; // Guarda longitude
+    });
+
+    // ======================== ENVIO DA DENÚNCIA ========================
+    document.getElementById('denunciaForm').addEventListener('submit', e => {
+        e.preventDefault(); // Impede o envio padrão do formulário (sem recarregar a página)
+
+        // Lê os valores dos campos
+        let nome = anonimo.checked ? "Anônimo" : nomeInput.value;
+        let email = anonimo.checked ? "" : emailInput.value;
+        let tipo = document.getElementById('tipo').value;
+        let descricao = document.getElementById('descricao').value;
+        let lat = document.getElementById('lat').value;
+        let lng = document.getElementById('lng').value;
+        let fotoInput = document.getElementById('foto');
+
+        // Cria um leitor de arquivos para converter a foto em base64
+        const reader = new FileReader();
+        if (fotoInput.files.length > 0) {
+            // Se houver foto, lê e chama a função salvar com os dados
+            reader.readAsDataURL(fotoInput.files[0]);
+            reader.onload = () => salvar(reader.result);
+        } else {
+            // Caso contrário, salva sem foto
+            salvar(null);
+        }
+
+        // Função interna para salvar a denúncia no localStorage
+        function salvar(fotoData) {
+            let denuncias = JSON.parse(localStorage.getItem('denuncias')) || [];
+            denuncias.push({
+                usuario: nome,
+                email,
+                tipo,
+                descricao,
+                lat,
+                lng,
+                foto: fotoData,
+                data: new Date().toLocaleString() // Data e hora atual
+            });
+            localStorage.setItem('denuncias', JSON.stringify(denuncias));
+            alert("✅ Denúncia registrada com sucesso!");
+
+            // Limpa o formulário e o mapa
+            document.getElementById('denunciaForm').reset();
+            document.getElementById('preview').innerHTML = "";
+            if (marker) map.removeLayer(marker);
+        }
+    });
+</script>
+
+</body>
+</html>

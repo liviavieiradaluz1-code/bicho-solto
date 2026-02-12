@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel - Bicho Solto</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f0fdf4;
+      color: #1f2937;
+    }
+
+    /* HEADER */
+    header {
+      background-color: #15803d;
+      color: white;
+      padding: 1.5rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-circle {
+      width: 2.5rem;
+      height: 2.5rem;
+      background-color: #22c55e;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* NOTIFICAÇÕES */
+    .notif-btn {
+      position: relative;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      font-size: 1.5rem;
+    }
+
+    .badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background-color: #dc2626;
+      color: white;
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      border-radius: 9999px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .notif-box {
+      position: absolute;
+      right: 0;
+      margin-top: 0.5rem;
+      width: 16rem;
+      background-color: white;
+      color: black;
+      border-radius: 0.5rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      padding: 1rem;
+      z-index: 50;
+    }
+
+    .notif-box h3 {
+      color: #15803d;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .notif-box ul {
+      list-style: none;
+      font-size: 0.875rem;
+    }
+
+    .notif-box li {
+      padding: 0.25rem 0;
+    }
+
+    /* MAIN */
+    main {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .perfil-section {
+      flex: 1;
+      min-width: 300px;
+      background-color: #f0fdf4;
+      padding: 1.5rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .denuncias-section {
+      flex: 2;
+      min-width: 400px;
+      background-color: white;
+      padding: 1.5rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #15803d;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .foto-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .foto-perfil {
+      width: 6rem;
+      height: 6rem;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 0.5rem;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 500;
+      border: none;
+      border-radius: 0.375rem;
+      padding: 0.5rem 1rem;
+      transition: all 0.2s;
+    }
+
+    .btn-green {
+      background-color: #16a34a;
+      color: white;
+    }
+
+    .btn-green:hover {
+      background-color: #15803d;
+    }
+
+    .btn-red {
+      background-color: #dc2626;
+      color: white;
+    }
+
+    .btn-red:hover {
+      background-color: #b91c1c;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.5rem;
+      border: 1px solid #d1d5db;
+      border-radius: 0.375rem;
+    }
+
+    .w-full {
+      width: 100%;
+    }
+
+    .mt-2 {
+      margin-top: 0.5rem;
+    }
+
+    /* TABELA */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 0.5rem;
+      overflow: hidden;
+    }
+
+    thead {
+      background-color: #d1fae5;
+    }
+
+    th, td {
+      padding: 0.75rem;
+      border: 1px solid #e5e7eb;
+      text-align: left;
+    }
+
+    td {
+      font-size: 0.875rem;
+    }
+
+    .btn-link {
+      background: none;
+      color: #2563eb;
+      padding: 0;
+      text-decoration: underline;
+      margin-right: 0.5rem;
+    }
+
+    .btn-link-red {
+      background: none;
+      color: #dc2626;
+      padding: 0;
+      text-decoration: underline;
+    }
+
+    .admin-info {
+      text-align: center;
+      color: #15803d;
+      font-weight: 600;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #1f2937;
+      color: white;
+      padding: 3rem 1rem;
+      margin-top: 4rem;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+    }
+
+    footer h3 {
+      font-size: 1.125rem;
+      margin-bottom: 1rem;
+    }
+
+    footer p, footer li {
+      color: #9ca3af;
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    footer ul {
+      list-style: none;
+    }
+
+    footer a {
+      color: #9ca3af;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #374151;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      text-align: center;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-container">
+    <div class="logo-area">
+      <div class="logo-circle">+</div>
+      <h1>Bicho Solto</h1>
+    </div>
+    <nav>
+      <ul>
+        <li style="position: relative;">
+          <button id="btnSino" class="notif-btn">
+            🔔
+            <span id="badgeNotificacao" class="badge hidden"></span>
+          </button>
+          <div id="caixaNotificacoes" class="notif-box hidden">
+            <h3>Notificações</h3>
+            <ul id="listaNotificacoes"></ul>
+          </div>
+        </li>
+        <li><a href="/main">Início</a></li>
+        <li><a href="/denunciar">Denunciar</a></li>
+        <li><a href="/login">Sair</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="perfil-section">
+    <h2 id="tituloPerfil"></h2>
+
+    <div id="perfilUsuario" class="hidden">
+      <div class="foto-container">
+        <img id="fotoPerfil" src="https://via.placeholder.com/100" alt="Foto de perfil" class="foto-perfil">
+        <input type="file" id="inputFoto" accept="image/*" class="hidden">
+        <button id="btnFoto" class="btn-green">Alterar Foto</button>
+      </div>
+
+      <div class="form-group">
+        <label>Nome:</label>
+        <input id="nome" type="text">
+      </div>
+
+      <div class="form-group">
+        <label>Email:</label>
+        <input id="email" type="email">
+      </div>
+
+      <button id="btnSalvar" class="btn-green w-full">Salvar Alterações</button>
+      <button id="btnExcluirUsuario" class="btn-red w-full mt-2">Excluir Usuário</button>
+    </div>
+
+    <div id="perfilAdmin" class="hidden">
+      <p class="admin-info">Administrador do sistema</p>
+      <p style="text-align: center; font-size: 0.875rem; margin-top: 0.5rem;">
+        Pode visualizar, atualizar e excluir todas as denúncias
+      </p>
+    </div>
+  </section>
+
+  <section class="denuncias-section">
+    <h2 id="tituloDenuncias"></h2>
+    <table>
+      <thead>
+      <tr>
+        <th>Usuário</th>
+        <th>Tipo</th>
+        <th>Descrição</th>
+        <th>Status</th>
+        <th>Ações</th>
+      </tr>
+      </thead>
+      <tbody id="tabelaDenuncias"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-container">
+    <div>
+      <h3>Bicho Solto</h3>
+      <p>Plataforma colaborativa para proteção do meio ambiente através de denúncias ambientais.</p>
+    </div>
+    <div>
+      <h3>Links Rápidos</h3>
+      <ul>
+        <li><a href="#">Como Denunciar</a></li>
+        <li><a href="https://www.gov.br/mdh/pt-br/acesso-a-informacao/politica-de-privacidade">Política de Privacidade</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contato</h3>
+      <ul>
+        <li>email@bichosolto.org</li>
+        <li>(61) 1234-5678</li>
+        <li>Luziânia - GO</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Leis</h3>
+      <ul>
+        <li><a href="https://www.ibflorestas.org.br/conteudo/leis-ambientais">Leis ambientais</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Bicho Solto. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+  let tipo = "usuario"; // ou "admin"
+  let perfil = { nome: "", email: "", foto: "https://via.placeholder.com/100" };
+  let denuncias = [];
+  let notificacoes = [];
+
+  const tabela = document.getElementById("tabelaDenuncias");
+  const tituloDenuncias = document.getElementById("tituloDenuncias");
+  const tituloPerfil = document.getElementById("tituloPerfil");
+  const perfilUsuario = document.getElementById("perfilUsuario");
+  const perfilAdmin = document.getElementById("perfilAdmin");
+  const fotoPerfil = document.getElementById("fotoPerfil");
+  const inputFoto = document.getElementById("inputFoto");
+  const btnFoto = document.getElementById("btnFoto");
+  const btnSalvar = document.getElementById("btnSalvar");
+  const btnExcluirUsuario = document.getElementById("btnExcluirUsuario");
+  const nomeInput = document.getElementById("nome");
+  const emailInput = document.getElementById("email");
+  const btnSino = document.getElementById("btnSino");
+  const caixa = document.getElementById("caixaNotificacoes");
+  const lista = document.getElementById("listaNotificacoes");
+  const badge = document.getElementById("badgeNotificacao");
+
+  function adicionarNotificacao(texto) {
+    notificacoes.push(texto);
+    atualizarNotificacoes();
+  }
+
+  function atualizarNotificacoes() {
+    lista.innerHTML = "";
+    notificacoes.forEach(n => {
+      const li = document.createElement("li");
+      li.textContent = "• " + n;
+      lista.appendChild(li);
+    });
+
+    if (notificacoes.length > 0) {
+      badge.textContent = notificacoes.length;
+      badge.classList.remove("hidden");
+    } else {
+      badge.classList.add("hidden");
+    }
+  }
+
+  btnSino.addEventListener("click", () => caixa.classList.toggle("hidden"));
+
+  function atualizarPerfilDOM() {
+    nomeInput.value = perfil.nome;
+    emailInput.value = perfil.email;
+    fotoPerfil.src = perfil.foto;
+  }
+
+  function renderTabela() {
+    tabela.innerHTML = "";
+    let lista = tipo === "admin" ? denuncias : denuncias.filter(d => d.usuario === perfil.nome);
+
+    lista.forEach(d => {
+      const tr = document.createElement("tr");
+
+      [d.usuario, d.tipo, d.descricao, d.status || "Em andamento"].forEach(text => {
+        const td = document.createElement("td");
+        td.textContent = text;
+        tr.appendChild(td);
+      });
+
+      const tdAcoes = document.createElement("td");
+
+      if (tipo === "admin") {
+        const btnAtualizar = document.createElement("button");
+        btnAtualizar.textContent = "Atualizar";
+        btnAtualizar.className = "btn-link";
+        btnAtualizar.onclick = () => {
+          const novoStatus = prompt("Novo status:", d.status || "Em andamento");
+          if (novoStatus) {
+            d.status = novoStatus;
+            adicionarNotificacao(`Status da denúncia de ${d.usuario} atualizado.`);
+            renderTabela();
+          }
+        };
+        tdAcoes.appendChild(btnAtualizar);
+      }
+
+      const btnExcluir = document.createElement("button");
+      btnExcluir.textContent = "Excluir";
+      btnExcluir.className = "btn-link-red";
+      btnExcluir.onclick = () => {
+        if (confirm("Deseja excluir esta denúncia?")) {
+          denuncias = denuncias.filter(item => item !== d);
+          adicionarNotificacao("Denúncia excluída.");
+          renderTabela();
+        }
+      };
+
+      tdAcoes.appendChild(btnExcluir);
+      tr.appendChild(tdAcoes);
+      tabela.appendChild(tr);
+    });
+  }
+
+  function configurarInterface() {
+    if (tipo === "admin") {
+      tituloPerfil.textContent = "Painel do Administrador";
+      tituloDenuncias.textContent = "Todas as denúncias";
+      perfilAdmin.classList.remove("hidden");
+      perfilUsuario.classList.add("hidden");
+    } else {
+      tituloPerfil.textContent = "Seu Perfil";
+      tituloDenuncias.textContent = "Suas denúncias";
+      perfilUsuario.classList.remove("hidden");
+      perfilAdmin.classList.add("hidden");
+      atualizarPerfilDOM();
+    }
+  }
+
+  btnFoto.addEventListener("click", () => inputFoto.click());
+
+  inputFoto.addEventListener("change", e => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        perfil.foto = ev.target.result;
+        fotoPerfil.src = ev.target.result;
+        adicionarNotificacao("Foto de perfil atualizada.");
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+  btnSalvar.addEventListener("click", () => {
+    perfil.nome = nomeInput.value;
+    perfil.email = emailInput.value;
+    adicionarNotificacao("Perfil atualizado.");
+    renderTabela();
+  });
+
+  btnExcluirUsuario.addEventListener("click", () => {
+    if (confirm("Deseja excluir o usuário e as denúncias?")) {
+      denuncias = denuncias.filter(d => d.usuario !== perfil.nome);
+      perfil = { nome: "", email: "", foto: "https://via.placeholder.com/100" };
+      atualizarPerfilDOM();
+      renderTabela();
+      adicionarNotificacao("Usuário excluído.");
+    }
+  });
+
+  configurarInterface();
+  renderTabela();
+  adicionarNotificacao("Painel carregado.");
+</script>
+
+</body>
+</html>
